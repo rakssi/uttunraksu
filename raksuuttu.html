@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>For My Valentine 💖</title>
+
+    <!-- Google Fonts for cute bubbly text -->
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+
+    <style>
+        /* BODY STYLES */
+        body {
+            background: linear-gradient(to bottom right, #ffd6e8, #e0f7ff, #fff0c9);
+            text-align: center;
+            font-family: 'Quicksand', sans-serif;
+            padding-top: 80px;
+            overflow-x: hidden;
+        }
+
+        /* TITLE STYLES */
+        h1 {
+            font-family: 'Pacifico', cursive;
+            font-size: 50px;
+            color: #ff4f9a;
+            text-shadow: 2px 2px #fff;
+            margin-bottom: 30px;
+        }
+
+        /* PARAGRAPH STYLES */
+        p {
+            font-size: 22px;
+            color: #6a4c93;
+            background-color: rgba(255,255,255,0.6);
+            display: inline-block;
+            padding: 15px 25px;
+            border-radius: 20px;
+            margin: 20px;
+        }
+
+        /* BUTTON STYLES */
+        button {
+            background-color: #ff8fab;
+            border: none;
+            border-radius: 30px;
+            padding: 15px 30px;
+            font-size: 20px;
+            font-family: 'Quicksand', sans-serif;
+            color: white;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background-color: #ff5d8f;
+        }
+
+        /* PHOTOS STYLES */
+        .photos img {
+            width: 180px;
+            height: auto;
+            margin: 15px;
+            border-radius: 25px;
+            object-fit: cover;
+        }
+
+        /* FLOATING HEARTS */
+        .heart {
+            position: absolute;
+            color: #ff4f9a;
+            font-size: 24px;
+            animation: float 5s infinite;
+            opacity: 0.8;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.8; }
+            50% { transform: translateY(-200px) translateX(50px) rotate(180deg); opacity: 1; }
+            100% { transform: translateY(-400px) translateX(-50px) rotate(360deg); opacity: 0; }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>Happy Valentine’s Day 💗</h1>
+
+    <p>You are my favorite person ever 🧸</p><br>
+    <p>I made this cute little website just for you 💌</p><br>
+
+    <!-- 4 Photos -->
+    <div class="photos">
+        <img src="us.jpg" alt="photo1">
+        <img src="us1.jpg" alt="photo2">
+        <img src="us2.jpg" alt="photo3">
+        <img src="us3.jpg" alt="photo4">
+    </div>
+
+    <!-- BUTTON + SECRET MESSAGE -->
+    <button onclick="showMessage()">Click me 💖</button>
+    <p id="secret" style="display:none;">I love you more than words can say 🌈</p>
+
+    <!-- FLOATING HEARTS -->
+    <div class="heart" style="left:10%;">❤️</div>
+    <div class="heart" style="left:30%;">💖</div>
+    <div class="heart" style="left:50%;">💕</div>
+    <div class="heart" style="left:70%;">❤️</div>
+    <div class="heart" style="left:90%;">💗</div>
+
+    <script>
+        // Show secret message when button clicked
+        function showMessage() {
+            document.getElementById("secret").style.display = "block";
+        }
+
+        // Make hearts float continuously
+        const hearts = document.querySelectorAll('.heart');
+        hearts.forEach((heart) => {
+            heart.style.top = window.innerHeight + 'px';
+            setInterval(() => {
+                heart.style.top = (parseInt(heart.style.top) - 2) + 'px';
+                if(parseInt(heart.style.top) < -50) {
+                    heart.style.top = window.innerHeight + 'px';
+                }
+            }, 50);
+        });
+    </script>
+
+</body>
+</html>
